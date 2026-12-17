@@ -1,10 +1,15 @@
 import { useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 const links = [['/', 'Dashboard'], ['/inventory', 'Inventory'], ['/sales/new', 'New sale'], ['/alerts', 'Alerts'], ['/reports', 'Daily report']];
 export default function Layout() {
   const [open, setOpen] = useState(false);
   const { logout } = useAuth();
+  const navigate = useNavigate();
+  const signOut = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
   return (
     <div className="shell">
       <header className="topbar">
@@ -16,7 +21,7 @@ export default function Layout() {
         {links.map(([to, label]) => (
           <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}>{label}</NavLink>
         ))}
-        <button className="btn ghost logout" onClick={logout}>Sign out</button>
+        <button className="btn ghost logout" onClick={signOut}>Sign out</button>
       </nav>
       <main><Outlet /></main>
     </div>
