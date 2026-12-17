@@ -14,7 +14,7 @@ export async function request(path, { method = 'GET', body, params } = {}) {
   const url = new URL(BASE + path);
   if (params) Object.entries(params).forEach(([k, v]) => v != null && url.searchParams.set(k, v));
   const headers = { 'Content-Type': 'application/json' };
-  if (tokenStore.get()) headers.Authorization = `Bearer ${tokenStore.get()}`;
+  if (tokenStore.get()) headers.Authorization = `Basic ${tokenStore.get()}`;
   let res;
   try {
     res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });

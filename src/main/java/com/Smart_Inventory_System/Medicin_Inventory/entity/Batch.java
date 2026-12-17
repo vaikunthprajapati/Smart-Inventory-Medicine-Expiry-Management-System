@@ -49,6 +49,10 @@ public class Batch {
         return batchNumber;
     }
 
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
+    }
+
     public int getQuantity() {
         return quantity;
     }
@@ -59,6 +63,10 @@ public class Batch {
 
     public LocalDate getExpiryDate() {
         return expiryDate;
+    }
+
+    public void setExpiryDate(LocalDate expiryDate) {
+        this.expiryDate = expiryDate;
     }
 
     public Medicine getMedicine() {

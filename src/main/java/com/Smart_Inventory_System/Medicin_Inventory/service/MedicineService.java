@@ -71,7 +71,25 @@ public class MedicineService {
         medicine.setCategory(clean(request.category()));
         medicine.setSellingPrice(request.sellingPrice());
         medicine.setReorderLevel(request.reorderLevel());
-        return toResponse(medicineRepository.save(medicine));
+        medicineRepository.save(medicine);
+
+        if (request.batchNumber() != null && request.quantity() != null && request.expiryDate() != null) {
+            List<Batch> batches = batchRepository.findByMedicine_IdOrderByExpiryDateAscIdAsc(id);
+            if (batches.isEmpty()) {
+                batchRepository.save(new Batch(
+                        request.batchNumber().trim(),
+                        request.quantity(),
+                        request.expiryDate(),
+                        medicine));
+            } else {
+                Batch batch = batches.get(0);
+                batch.setBatchNumber(request.batchNumber().trim());
+                batch.setQuantity(request.quantity());
+                batch.setExpiryDate(request.expiryDate());
+                batchRepository.save(batch);
+            }
+        }
+        return toResponse(medicine);
     }
 
     @Transactional

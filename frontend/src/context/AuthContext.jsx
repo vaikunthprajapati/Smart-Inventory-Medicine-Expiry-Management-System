@@ -11,6 +11,7 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('auth:expired', out);
   }, []);
   const login = async (u, p) => { const { token } = await auth.login(u, p); tokenStore.set(token); setAuthed(true); };
+  const signup = async (u, p) => auth.signup(u, p);
   const logout = () => { tokenStore.clear(); setAuthed(false); };
-  return <Ctx.Provider value={{ authed, login, logout }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ authed, login, signup, logout }}>{children}</Ctx.Provider>;
 }
